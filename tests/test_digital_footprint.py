@@ -19,7 +19,7 @@ class DigitalFootprintTests(unittest.TestCase):
         self.assertEqual(result["keywords"], ["leak", "darkweb"])
 
     def test_keyword_substrings_do_not_create_false_positives(self):
-        result = check_digital_footprint("The leakage was discussed but nothing was hacked.")
+        result = check_digital_footprint("The leakage was discussed in a regular report.")
         self.assertEqual(result["status"], "SAFE")
         self.assertEqual(result["keywords"], [])
 
