@@ -1,11 +1,15 @@
+import re
+
 KNOWN_LEAK_KEYWORDS = ["pastebin", "leak", "dump", "breach", "hacked", "exposed", "darkweb"]
+
 
 def check_digital_footprint(text):
     found = []
-    t = text.lower()
-    for k in KNOWN_LEAK_KEYWORDS:
-        if k in t:
-            found.append(k)
+    for keyword in KNOWN_LEAK_KEYWORDS:
+        # Match complete terms so words such as "leakage" are not false positives.
+        pattern = rf"(?<!\\w){re.escape(keyword)}(?!\\w)"
+        if re.search(pattern, text, flags=re.IGNORECASE):
+            found.append(keyword)
 
     if found:
         return {
