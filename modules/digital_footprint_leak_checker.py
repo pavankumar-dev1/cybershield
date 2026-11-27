@@ -7,7 +7,7 @@ def check_digital_footprint(text):
     found = []
     for keyword in KNOWN_LEAK_KEYWORDS:
         # Match complete terms so words such as "leakage" are not false positives.
-        pattern = rf"(?<!\\w){re.escape(keyword)}(?!\\w)"
+        pattern = rf"(?<!\w){re.escape(keyword)}(?!\w)"
         if re.search(pattern, text, flags=re.IGNORECASE):
             found.append(keyword)
 
